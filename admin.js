@@ -8,6 +8,20 @@ function safeImg(u) {
   return u.startsWith('data:') ? u : encodeURI(u);
 }
 
+window.toggleAdminSidebar = () => {
+  const s = document.getElementById('sidebar');
+  const b = document.getElementById('adminSidebarBackdrop');
+  if (s) s.classList.toggle('open');
+  if (b) b.classList.toggle('active');
+};
+
+window.closeAdminSidebar = () => {
+  const s = document.getElementById('sidebar');
+  const b = document.getElementById('adminSidebarBackdrop');
+  if (s) s.classList.remove('open');
+  if (b) b.classList.remove('active');
+};
+
 window.adminLogin = () => {
   const user = (document.getElementById('adminUser').value || '').trim().toLowerCase();
   const pass = document.getElementById('adminPass').value || '';
@@ -18,6 +32,7 @@ window.adminLogin = () => {
     (user === 'evserenmobilya@gmail.com' && pass === '123456')
   ) {
     localStorage.setItem('adminToken', 'evseren-admin-session-' + Date.now());
+    document.body.classList.add('admin-authenticated');
     document.getElementById('adminLoginOverlay').style.display = 'none';
     document.getElementById('sidebar').style.display = 'flex';
     document.getElementById('mainContent').style.display = 'block';
@@ -29,10 +44,12 @@ window.adminLogin = () => {
 
 window.adminLogout = () => {
   localStorage.removeItem('adminToken');
+  document.body.classList.remove('admin-authenticated');
   window.location.reload();
 };
 
 window.switchTab = (tabName) => {
+  closeAdminSidebar();
   document.querySelectorAll('.admin-tab').forEach(t => t.style.display = 'none');
   document.querySelectorAll('.admin-nav-item').forEach(i => i.classList.remove('active'));
   
@@ -477,6 +494,7 @@ function initAdmin() {
 
 document.addEventListener('DOMContentLoaded', () => {
   if (localStorage.getItem('adminToken') || localStorage.getItem('token')) {
+    document.body.classList.add('admin-authenticated');
     document.getElementById('adminLoginOverlay').style.display = 'none';
     document.getElementById('sidebar').style.display = 'flex';
     document.getElementById('mainContent').style.display = 'block';
