@@ -177,6 +177,52 @@
       flex-shrink: 0;
     }
     .btn-fav.active, .btn-fav:hover { color: #d63031; border-color: #d63031; background: #fff5f5; }
+    .swatch-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s ease;
+      padding: 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .swatch-btn:hover {
+      transform: scale(1.15);
+      border-color: #8b5e3c;
+    }
+    .swatch-btn.active {
+      transform: scale(1.15);
+      border-color: #8b5e3c;
+      box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.35);
+    }
+    .swatch-btn.active::after {
+      content: '\f00c';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.75rem;
+      color: #8b5e3c;
+      background: rgba(255,255,255,0.85);
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-whatsapp-order {
+      transition: all 0.25s ease;
+    }
+    .btn-whatsapp-order:hover {
+      background: #1eb855 !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.4) !important;
+    }
     .tabs-nav { display: flex; gap: 8px; border-bottom: 1px solid #e5ded4; margin-bottom: 14px; overflow-x: auto; }
     .tab-link {
       background: none; border: none; padding: 10px 14px;
@@ -231,6 +277,10 @@
       .detail-actions .btn {
         padding: 12px 16px !important;
         font-size: 0.9rem !important;
+      }
+      .detail-trust-badges {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
       }
     }
   </style>
@@ -802,6 +852,38 @@
         document.getElementById('breadCatLink').href = `products.html?cat=${product.cat}`;
         document.getElementById('breadCatLink').innerText = getCatName(product.cat);
 
+        window.currentLoadedProduct = product;
+        let selectedProductColor = 'Fildişi Krem (Katalog)';
+
+        const specsHtml = (function() {
+          if (product.cat === 'yatak') {
+            return `
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">6 Kapaklı Gardırop:</td><td style="text-align: right; font-weight: 700; color:#1a1209;">260 cm (G) × 218 cm (Y) × 65 cm (D)</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Karyola & Başlık (160×200 Uyumlu):</td><td style="text-align: right; font-weight: 700; color:#1a1209;">175 cm (G) × 128 cm (Y) × 215 cm (D)</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Şifonyer & LED Aynası:</td><td style="text-align: right; font-weight: 700; color:#1a1209;">135 cm (G) × 85 cm (Y) × 48 cm (D)</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Komodin (2 Adet):</td><td style="text-align: right; font-weight: 700; color:#1a1209;">60 cm (G) × 48 cm (Y) × 45 cm (D)</td></tr>
+            `;
+          } else if (product.cat === 'yemek') {
+            return `
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Konsol & Flotal Ayna:</td><td style="text-align: right; font-weight: 700; color:#1a1209;">215 cm (G) × 85 cm (Y) × 48 cm (D)</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Açılır Yemek Masası:</td><td style="text-align: right; font-weight: 700; color:#1a1209;">180-220 cm (G) × 78 cm (Y) × 90 cm (D)</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Sandalye (6 Adet):</td><td style="text-align: right; font-weight: 700; color:#1a1209;">54 cm (G) × 90 cm (Y) × 56 cm (D)</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">TV Ünitesi (Opsiyonel):</td><td style="text-align: right; font-weight: 700; color:#1a1209;">210 cm (G) × 55 cm (Y) × 45 cm (D)</td></tr>
+            `;
+          } else if (product.cat === 'koltuk') {
+            return `
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">3'lü Yataklı Koltuk:</td><td style="text-align: right; font-weight: 700; color:#1a1209;">230 cm (G) × 85 cm (Y) × 95 cm (D)</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Berjer (Tekli Koltuk):</td><td style="text-align: right; font-weight: 700; color:#1a1209;">82 cm (G) × 94 cm (Y) × 85 cm (D)</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Oturum Yüksekliği:</td><td style="text-align: right; font-weight: 700; color:#1a1209;">45 cm (32 DNS Soft Sünger)</td></tr>
+            `;
+          } else {
+            return `
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Paket İçeriği:</td><td style="text-align: right; font-weight: 700; color:#1a1209;">Komple Yatak Odası + Yemek Odası + Koltuk Takımı</td></tr>
+              <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 9px 0; color: #7a6552; font-weight:600;">Özel Ölçü / Uyarlama:</td><td style="text-align: right; font-weight: 700; color:#1a1209;">Evinizin planına göre özel üretim yapılabilir</td></tr>
+            `;
+          }
+        })();
+
         const container = document.getElementById('productDetail');
         container.innerHTML = `
             <div class="product-detail-gallery">
@@ -827,57 +909,126 @@
                 <div class="detail-price-row">
                     <span class="detail-price">${formatPrice(product.price)}</span>
                     ${product.oldPrice ? `<span class="detail-old-price">${formatPrice(product.oldPrice)}</span>` : ''}
+                    <span style="background: #e8f5e9; color: #2e7d32; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; margin-left: auto;">
+                      <i class="fas fa-check-circle"></i> Stokta Hazır
+                    </span>
                 </div>
 
                 <p class="detail-desc">
                     Zarafet ve konforun buluştuğu ${product.name}, evinizin atmosferini değiştirmek için tasarlandı. 
-                    İnegöl'ün usta ellerinden çıkan bu özel tasarım, birinci sınıf malzemeler ve masif detaylar ile üretilmiştir.
+                    İnegöl'ün usta ellerinden çıkan bu özel tasarım, birinci sınıf fırınlanmış gürgen iskelet, masif detaylar ve silinebilir leke tutmaz kumaş ile üretilmiştir.
                 </p>
 
+                <!-- KUMAŞ VE RENK KARTELASI -->
+                <div class="color-picker-wrapper" style="margin-bottom: 22px; padding: 14px 16px; background: #faf8f5; border: 1px solid #ebdccb; border-radius: 12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <label style="font-size:0.86rem; font-weight:700; color:#1a1209;">
+                          <i class="fas fa-palette" style="color:#8b5e3c; margin-right:6px;"></i> Kumaş &amp; Renk Kartelası:
+                        </label>
+                        <span id="selectedColorName" style="font-size:0.82rem; color:#8b5e3c; font-weight:700;">Fildişi Krem (Katalog)</span>
+                    </div>
+                    <div class="color-swatches" style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="swatch-btn active" data-color="Fildişi Krem (Katalog)" style="background:#F5F2EB;" title="Fildişi Krem" onclick="selectProductColor(this, 'Fildişi Krem (Katalog)')"></button>
+                        <button type="button" class="swatch-btn" data-color="Antrasit Gri (Leke Tutmaz Kadife)" style="background:#374151;" title="Antrasit Gri" onclick="selectProductColor(this, 'Antrasit Gri (Leke Tutmaz Kadife)')"></button>
+                        <button type="button" class="swatch-btn" data-color="Vizon Bej (Babyface Nubuk)" style="background:#C4A482;" title="Vizon Bej" onclick="selectProductColor(this, 'Vizon Bej (Babyface Nubuk)')"></button>
+                        <button type="button" class="swatch-btn" data-color="Zümrüt Yeşili (İtalyan Dokuma)" style="background:#1B4D3E;" title="Zümrüt Yeşili" onclick="selectProductColor(this, 'Zümrüt Yeşili (İtalyan Dokuma)')"></button>
+                        <button type="button" class="swatch-btn" data-color="Doğal Ahşap / Meşe" style="background:#8B5A2B;" title="Doğal Ahşap" onclick="selectProductColor(this, 'Doğal Ahşap / Meşe')"></button>
+                        <small style="color:#777; font-size:0.75rem; margin-left:4px;">(Özel kumaş/renk siparişi alınabilir)</small>
+                    </div>
+                </div>
+
                 <div class="detail-meta">
-                    <div class="meta-item"><label>Malzeme</label><span>1. Sınıf Fırınlanmış Gürgen</span></div>
-                    <div class="meta-item"><label>Garanti</label><span>2 Yıl Fabrika Garantisi</span></div>
-                    <div class="meta-item"><label>Teslimat & Kurulum</label><span>Türkiye Geneli Ücretsiz</span></div>
-                    <div class="meta-item"><label>Stok Kodu</label><span>EVS-${product.id}</span></div>
+                    <div class="meta-item"><label>İskelet / Malzeme</label><span>1. Sınıf Fırınlanmış Gürgen &amp; MDF</span></div>
+                    <div class="meta-item"><label>Fabrika Garantisi</label><span>2 Yıl Birebir Garanti</span></div>
+                    <div class="meta-item"><label>Teslimat &amp; Kurulum</label><span>81 İle Ücretsiz Montaj</span></div>
+                    <div class="meta-item"><label>Ürün / Model Kodu</label><span>EVS-${product.id}</span></div>
                 </div>
 
-                <div class="detail-actions">
-                    <button class="btn btn-primary" style="flex: 1; justify-content: center; font-size: 1rem;" onclick="addToCart(${product.id})">
-                        <i class="fas fa-shopping-basket"></i> Sepete Ekle
-                    </button>
-                    <a href="https://wa.me/905077567887?text=${encodeURIComponent(product.name + ' hakkında bilgi almak istiyorum.')}" target="_blank" class="btn" style="background:#25D366; color:#fff; padding: 14px 20px;">
-                        <i class="fab fa-whatsapp"></i> Bilgi Al
+                <!-- ACTIONS: SEPETE EKLE + WHATSAPP SIPARIS -->
+                <div class="detail-actions" style="display:flex; flex-direction:column; gap:10px; margin-bottom: 22px;">
+                    <div style="display:flex; gap:10px; width:100%;">
+                        <button class="btn btn-primary" style="flex: 1; justify-content: center; font-size: 1.05rem; padding: 15px;" onclick="addToCart(${product.id})">
+                            <i class="fas fa-shopping-basket"></i> Sepete Ekle
+                        </button>
+                        <button class="btn-fav ${favorites.includes(product.id) ? 'active' : ''}" onclick="toggleFavoriteDetail(this, ${product.id})" title="Favorilere Ekle">
+                            <i class="${favorites.includes(product.id) ? 'fas' : 'far'} fa-heart"></i>
+                        </button>
+                    </div>
+                    <a href="https://wa.me/905077567887?text=${encodeURIComponent('Merhaba Evseren Mobilya! Web sitenizden ' + product.name + ' (' + formatPrice(product.price) + ', Renk: Fildişi Krem) hakkında bilgi almak ve sipariş vermek istiyorum.')}" id="waOrderBtn" target="_blank" class="btn btn-whatsapp-order" style="width:100%; justify-content:center; background:#25D366; color:#fff; font-size:1.02rem; font-weight:700; padding:15px; border-radius:12px; box-shadow:0 6px 20px rgba(37,211,102,0.3); text-decoration:none; display:flex; align-items:center; gap:10px; box-sizing:border-box;">
+                        <i class="fab fa-whatsapp" style="font-size:1.4rem;"></i> WhatsApp ile Sipariş Ver &amp; Bilgi Al
                     </a>
-                    <button class="btn-fav ${favorites.includes(product.id) ? 'active' : ''}" onclick="toggleFavoriteDetail(this, ${product.id})">
-                        <i class="${favorites.includes(product.id) ? 'fas' : 'far'} fa-heart"></i>
-                    </button>
                 </div>
 
+                <!-- GUVEN ROZETLERI -->
+                <div class="detail-trust-badges" style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0; padding:16px; background:#fcfbf9; border:1px solid #ebdccb; border-radius:14px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <i class="fas fa-truck-moving" style="color:#8b5e3c; font-size:1.3rem;"></i>
+                        <div style="font-size:0.8rem; line-height:1.35;"><strong style="color:#1a1209;">Ücretsiz Nakliye</strong><br><span style="color:#777;">Türkiye geneline sigortalı</span></div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <i class="fas fa-tools" style="color:#8b5e3c; font-size:1.3rem;"></i>
+                        <div style="font-size:0.8rem; line-height:1.35;"><strong style="color:#1a1209;">Ücretsiz Kurulum</strong><br><span style="color:#777;">Uzman ekibimizle evinizde</span></div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <i class="fas fa-shield-alt" style="color:#8b5e3c; font-size:1.3rem;"></i>
+                        <div style="font-size:0.8rem; line-height:1.35;"><strong style="color:#1a1209;">2 Yıl Garanti</strong><br><span style="color:#777;">Resmi fabrika garantisi</span></div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <i class="fas fa-credit-card" style="color:#8b5e3c; font-size:1.3rem;"></i>
+                        <div style="font-size:0.8rem; line-height:1.35;"><strong style="color:#1a1209;">6 Taksit İmkanı</strong><br><span style="color:#777;">Peşin fiyatına taksit</span></div>
+                    </div>
+                </div>
+
+                <!-- SEKMELER: OZELLIKLER, OLCULER, TESLIMAT -->
                 <div class="detail-tabs">
                     <div class="tabs-nav">
                         <button class="tab-link active" onclick="openTab(this, 'desc')">Ürün Özellikleri</button>
                         <button class="tab-link" onclick="openTab(this, 'specs')">Teknik Ölçüler</button>
+                        <button class="tab-link" onclick="openTab(this, 'shipping')">Teslimat &amp; Kurulum</button>
                     </div>
                     <div id="tab-desc" class="tab-content active">
                         <ul class="features-list">
-                            <li><i class="fas fa-check"></i> Birinci sınıf fırınlanmış gürgen iskelet</li>
-                            <li><i class="fas fa-check"></i> Silinebilir ve leke tutmaz premium kumaş</li>
-                            <li><i class="fas fa-check"></i> 32 DNS soft sünger ile yüksek konfor</li>
-                            <li><i class="fas fa-check"></i> Yumuşak kapanır frenli ray ve menteşe sistemleri</li>
-                            <li><i class="fas fa-check"></i> E1 normlarında kanserojen madde içermeyen üretim</li>
+                            <li><i class="fas fa-check"></i> Birinci sınıf fırınlanmış masif gürgen iskelet</li>
+                            <li><i class="fas fa-check"></i> Silinebilir ve leke tutmaz nano teknoloji premium kumaş</li>
+                            <li><i class="fas fa-check"></i> 32 DNS soft sünger ile yüksek oturum ve yatış konforu</li>
+                            <li><i class="fas fa-check"></i> Yumuşak kapanır frenli ray ve menteşe sistemleri (Teleskopik)</li>
+                            <li><i class="fas fa-check"></i> E1 normlarında kanserojen madde içermeyen anti-bakteriyel üretim</li>
                         </ul>
                     </div>
                     <div id="tab-specs" class="tab-content">
-                        <p style="font-size: 0.88rem; color:#4b5563;">Bu ürün standart ölçülerde üretilmektedir. Özel ölçü talepleriniz için WhatsApp destek hattımızdan bilgi alabilirsiniz.</p>
-                        <table style="width: 100%; font-size: 0.85rem; border-collapse: collapse; margin-top: 10px;">
-                            <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 8px 0; color: #7a6552;">Genişlik:</td><td style="text-align: right; font-weight: 600;">220 cm</td></tr>
-                            <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 8px 0; color: #7a6552;">Derinlik:</td><td style="text-align: right; font-weight: 600;">95 cm</td></tr>
-                            <tr style="border-bottom: 1px solid #f0ebe3;"><td style="padding: 8px 0; color: #7a6552;">Yükseklik:</td><td style="text-align: right; font-weight: 600;">85 cm</td></tr>
+                        <p style="font-size: 0.88rem; color:#4b5563; margin-bottom:12px;">
+                          Standart modül ölçülerimiz aşağıda yer almaktadır. Odanıza özel modül çıkarma/ekleme ve ölçü uyarlama talepleriniz için WhatsApp destek hattımızdan anında bilgi alabilirsiniz.
+                        </p>
+                        <table style="width: 100%; font-size: 0.86rem; border-collapse: collapse;">
+                            ${specsHtml}
                         </table>
+                    </div>
+                    <div id="tab-shipping" class="tab-content">
+                        <p style="font-size: 0.88rem; color:#4b5563; line-height:1.6;">
+                          <strong>Güvenli Nakliye &amp; Profesyonel Montaj:</strong><br>
+                          Ürünlerimiz İnegöl fabrikamızdan özel ambalajlı ve sigortalı olarak sevk edilir. Türkiye'nin 81 iline kendi profesyonel montaj ekiplerimiz tarafından oda içerisine kadar taşınıp ücretsiz olarak kurulur.
+                        </p>
+                        <div style="background:#e8f5e9; color:#2e7d32; padding:10px 14px; border-radius:8px; font-size:0.85rem; font-weight:600; margin-top:10px;">
+                          <i class="fas fa-box-check"></i> Teslimat sırasında tüm parçalar kontrol edilir ve eksiksiz çalışır durumda teslim tutanağıyla size teslim edilir.
+                        </div>
                     </div>
                 </div>
             </div>
         `;
+
+        window.selectProductColor = function(btn, colorName) {
+          selectedProductColor = colorName;
+          document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const label = document.getElementById('selectedColorName');
+          if (label) label.innerText = colorName;
+          const waBtn = document.getElementById('waOrderBtn');
+          if (waBtn && window.currentLoadedProduct) {
+            const p = window.currentLoadedProduct;
+            const msg = `Merhaba Evseren Mobilya! Web sitenizden ${p.name} (${formatPrice(p.price)}, Renk: ${selectedProductColor}) hakkında bilgi almak ve sipariş vermek istiyorum.`;
+            waBtn.href = `https://wa.me/905077567887?text=${encodeURIComponent(msg)}`;
+          }
+        };
 
         const related = window.allProductsData.filter(p => p.cat === product.cat && p.id !== product.id).slice(0, 3);
         if (related.length > 0) {
