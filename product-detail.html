@@ -1079,20 +1079,52 @@
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
   <div id="ev3dModal" style="display:none;position:fixed;inset:0;z-index:999999;align-items:center;justify-content:center;background:rgba(20,14,9,0.78);backdrop-filter:blur(8px);touch-action:none;">
     <div style="width:96%;max-width:960px;height:88dvh;background:#FAF8F4;border-radius:22px;border:1.5px solid #D4A843;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,0.45);">
-      <div style="padding:12px 18px;background:#1a1209;color:#fff;display:flex;align-items:center;justify-content:space-between;">
+      <div style="padding:12px 18px;background:#1a1209;color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <span style="padding:3px 9px;border-radius:999px;background:#D4A843;color:#1a1209;font-size:10px;font-weight:800;">EVSEREN 3D &amp; AR</span>
           <strong id="ev3dTitle" style="font-size:14px;">3D Ürün İnceleme</strong>
         </div>
-        <button type="button" onclick="window.closeEvseren3DModal()" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" id="evMode3dBtn" onclick="window.switchEv3dMode('3d')" style="padding:6px 12px;border-radius:999px;border:1px solid #D4A843;background:#D4A843;color:#1a1209;font-size:11px;font-weight:800;cursor:pointer;">🧊 3D &amp; 1:1 AR</button>
+          <button type="button" id="evModeToolsBtn" onclick="window.switchEv3dMode('tools')" style="padding:6px 12px;border-radius:999px;border:1px solid rgba(212,168,67,.5);background:transparent;color:#fff;font-size:11px;font-weight:700;cursor:pointer;">🧩 Modül &amp; Kapı Ölçü</button>
+          <button type="button" onclick="window.closeEvseren3DModal()" style="width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+        </div>
       </div>
       <div id="ev3dTabs" style="display:flex;gap:6px;padding:8px 14px;background:#F3EFE8;border-bottom:1px solid #E5DED4;overflow-x:auto;"></div>
-      <div style="flex:1;position:relative;background:radial-gradient(circle,#fff 0%,#EFEAE0 100%);touch-action:none;">
+      <div id="ev3dStage" style="flex:1;position:relative;background:radial-gradient(circle,#fff 0%,#EFEAE0 100%);touch-action:none;">
         <model-viewer id="ev3dViewer" src="" ar ar-modes="scene-viewer quick-look webxr" ar-scale="auto" ar-placement="floor" camera-controls auto-rotate touch-action="none" shadow-intensity="1.5" shadow-softness="0.9" environment-image="neutral" bounds="tight" style="width:100%;height:100%;outline:none;touch-action:none;">
           <button slot="ar-button" style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1209;color:#fff;border:1.5px solid #D4A843;border-radius:999px;padding:12px 24px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,0.3);">
             📱 Gerçek Ölçüyle Odama Koy (1:1 AR)
           </button>
         </model-viewer>
+      </div>
+      <div id="evToolsStage" style="display:none;flex:1;overflow-y:auto;padding:18px;background:#FAF8F4;color:#1a1209;">
+        <div style="max-width:680px;margin:0 auto;display:grid;gap:14px;">
+          <div style="background:#fff;border:1px solid #E5DED4;border-radius:16px;padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+              <div>
+                <div style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#B8860B;text-transform:uppercase;">Modüler Takım Konfigüratörü</div>
+                <div style="font-size:12px;color:#6b6258;">Parça ve köşe yönünü seçin — toplam genişlik anında hesaplansın</div>
+              </div>
+              <div style="text-align:right;"><div id="evCfgWidth" style="font-size:15px;font-weight:800;">~535 cm</div><div style="font-size:10px;color:#6b6258;">Tahmini Genişlik</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
+              <div style="border:1px solid #E5DED4;border-radius:12px;padding:8px;text-align:center;"><div style="font-size:11px;font-weight:700;margin-bottom:6px;">3'lü Modül</div><div style="display:flex;justify-content:center;align-items:center;gap:8px;"><button type="button" onclick="window.stepEvMod('s3',-1)" style="width:24px;height:24px;border-radius:50%;border:1px solid #D4C8B8;background:#fff;cursor:pointer;">−</button><b id="evModS3">2</b><button type="button" onclick="window.stepEvMod('s3',1)" style="width:24px;height:24px;border-radius:50%;border:1px solid #D4C8B8;background:#fff;cursor:pointer;">+</button></div></div>
+              <div style="border:1px solid #E5DED4;border-radius:12px;padding:8px;text-align:center;"><div style="font-size:11px;font-weight:700;margin-bottom:6px;">2'li Modül</div><div style="display:flex;justify-content:center;align-items:center;gap:8px;"><button type="button" onclick="window.stepEvMod('s2',-1)" style="width:24px;height:24px;border-radius:50%;border:1px solid #D4C8B8;background:#fff;cursor:pointer;">−</button><b id="evModS2">0</b><button type="button" onclick="window.stepEvMod('s2',1)" style="width:24px;height:24px;border-radius:50%;border:1px solid #D4C8B8;background:#fff;cursor:pointer;">+</button></div></div>
+              <div style="border:1px solid #E5DED4;border-radius:12px;padding:8px;text-align:center;"><div style="font-size:11px;font-weight:700;margin-bottom:6px;">Berjer / Ek Parça</div><div style="display:flex;justify-content:center;align-items:center;gap:8px;"><button type="button" onclick="window.stepEvMod('sb',-1)" style="width:24px;height:24px;border-radius:50%;border:1px solid #D4C8B8;background:#fff;cursor:pointer;">−</button><b id="evModSb">1</b><button type="button" onclick="window.stepEvMod('sb',1)" style="width:24px;height:24px;border-radius:50%;border:1px solid #D4C8B8;background:#fff;cursor:pointer;">+</button></div></div>
+            </div>
+            <button type="button" onclick="window.sendEvModWhatsApp()" style="width:100%;padding:11px 16px;border-radius:12px;border:none;background:#15803D;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">💬 Seçtiğim Modüller İçin WhatsApp Teklif Al</button>
+          </div>
+          <div style="background:#fff;border:1px solid #E5DED4;border-radius:16px;padding:16px;">
+            <div style="font-size:10px;font-weight:800;letter-spacing:.12em;color:#B8860B;text-transform:uppercase;margin-bottom:4px;">Kapı &amp; Asansör Ölçü Kontrolü</div>
+            <div style="font-size:12px;color:#6b6258;margin-bottom:10px;">Kapı ve koridor ölçünüzü kaydırıp geçiş uygunluğunu anında test edin</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+              <label style="font-size:11px;font-weight:700;">Kapı Genişliği: <span id="evDwVal" style="color:#B8860B;">86 cm</span><input id="evDw" type="range" min="65" max="120" value="86" oninput="window.updateEvDoor()" style="width:100%;margin-top:4px;accent-color:#1a1209;"></label>
+              <label style="font-size:11px;font-weight:700;">Koridor Genişliği: <span id="evHwVal" style="color:#B8860B;">115 cm</span><input id="evHw" type="range" min="80" max="180" value="115" oninput="window.updateEvDoor()" style="width:100%;margin-top:4px;accent-color:#1a1209;"></label>
+            </div>
+            <div id="evDoorRes" style="padding:10px 12px;border-radius:10px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:12px;font-weight:700;">✅ Sorunsuz Geçer — Kapı ve koridor ölçünüz uygundur.</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1150,6 +1182,52 @@
       window.closeEvseren3DModal = function() {
         document.getElementById('ev3dModal').style.display = 'none';
         document.body.style.overflow = '';
+      };
+      var evMod = { s3: 2, s2: 0, sb: 1 };
+      window.switchEv3dMode = function(mode) {
+        var s3d = document.getElementById('ev3dStage');
+        var st = document.getElementById('evToolsStage');
+        var tabs = document.getElementById('ev3dTabs');
+        var b3d = document.getElementById('evMode3dBtn');
+        var bt = document.getElementById('evModeToolsBtn');
+        if (mode === 'tools') {
+          s3d.style.display = 'none'; tabs.style.display = 'none'; st.style.display = 'block';
+          bt.style.background = '#D4A843'; bt.style.color = '#1a1209';
+          b3d.style.background = 'transparent'; b3d.style.color = '#fff';
+        } else {
+          s3d.style.display = 'block'; tabs.style.display = 'flex'; st.style.display = 'none';
+          b3d.style.background = '#D4A843'; b3d.style.color = '#1a1209';
+          bt.style.background = 'transparent'; bt.style.color = '#fff';
+        }
+      };
+      window.stepEvMod = function(k, d) {
+        evMod[k] = Math.max(0, Math.min(4, evMod[k] + d));
+        document.getElementById('evModS3').textContent = String(evMod.s3);
+        document.getElementById('evModS2').textContent = String(evMod.s2);
+        document.getElementById('evModSb').textContent = String(evMod.sb);
+        document.getElementById('evCfgWidth').textContent = '~' + (evMod.s3 * 225 + evMod.s2 * 175 + evMod.sb * 85) + ' cm';
+      };
+      window.sendEvModWhatsApp = function() {
+        var name = (document.getElementById('ev3dTitle') || {}).textContent || 'Evseren Mobilya';
+        var msg = 'Merhaba Evseren Mobilya, "' + name + '" için modül kombinim: ' + evMod.s3 + "x 3'lü + " + evMod.s2 + "x 2'li + " + evMod.sb + 'x Berjer/Ek Parça. Bilgi ve fiyat alabilir miyim?';
+        window.open('https://wa.me/905077567887?text=' + encodeURIComponent(msg), '_blank');
+      };
+      window.updateEvDoor = function() {
+        var dw = Number(document.getElementById('evDw').value || 86);
+        var hw = Number(document.getElementById('evHw').value || 115);
+        document.getElementById('evDwVal').textContent = dw + ' cm';
+        document.getElementById('evHwVal').textContent = hw + ' cm';
+        var res = document.getElementById('evDoorRes');
+        if (dw >= 80 && hw >= 100) {
+          res.style.background = '#ECFDF5'; res.style.borderColor = '#A7F3D0'; res.style.color = '#065F46';
+          res.textContent = '✅ Sorunsuz Geçer — Kapı (' + dw + ' cm) ve koridor (' + hw + ' cm) ölçünüz uygundur.';
+        } else if (dw >= 72 && hw >= 88) {
+          res.style.background = '#FFFBEB'; res.style.borderColor = '#FDE68A'; res.style.color = '#92400E';
+          res.textContent = '⚠️ Dar Geçiş — Ayak/kol demonte taşıma önerilir.';
+        } else {
+          res.style.background = '#FEF2F2'; res.style.borderColor = '#FECACA'; res.style.color = '#991B1B';
+          res.textContent = '❌ Standart Geçiş Dar — Demonte üretim opsiyonu için WhatsApp hattımızdan bilgi alabilirsiniz.';
+        }
       };
       document.getElementById('ev3dModal').addEventListener('click', function(e){
         if (e.target === this) window.closeEvseren3DModal();
