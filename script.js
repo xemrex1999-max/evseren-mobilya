@@ -1042,3 +1042,105 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
+// === EMRE WEB STUDIO Signature + Universal Social Auth (Google / Facebook / Apple) ===
+document.addEventListener('DOMContentLoaded', () => {
+  if (!document.getElementById('ev-emre-global-css')) {
+    const st = document.createElement('style');
+    st.id = 'ev-emre-global-css';
+    st.textContent = `
+      .ev-emre-wrap {
+        display: flex; align-items: center; justify-content: center;
+        margin: 12px auto 6px; width: 100%;
+      }
+      .ev-emre-pill {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 6px 14px; border-radius: 8px; background: #111111; color: #FFFFFF !important;
+        text-decoration: none !important; border: 1px solid #2A2A2A;
+        transition: transform .18s, box-shadow .18s; white-space: nowrap;
+      }
+      .ev-emre-pill:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(17,17,17,.26); }
+      .ev-emre-lbl { font-size: 10px; font-weight: 600; color: #A3A3A3; font-family: 'Inter', sans-serif; }
+      .ev-emre-brand { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #FFFFFF; font-family: 'Inter', sans-serif; }
+      .ev-social-stack { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+      .ev-social-oauth {
+        width: 100%; height: 44px; border-radius: 10px; border: 1.5px solid #e2d9cc;
+        background: #FFFFFF; color: #1c1613; font-size: 13.5px; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        cursor: pointer; transition: all .18s; font-family: 'Inter', sans-serif;
+      }
+      .ev-social-oauth:hover { background: #faf7f2; border-color: #8b5e3c; }
+      .ev-or-line {
+        display: flex; align-items: center; gap: 12px; margin: 14px 0 16px;
+        color: #8c7b6b; font-size: 12px; font-weight: 600;
+      }
+      .ev-or-line::before, .ev-or-line::after { content: ''; flex: 1; height: 1px; background: #e6ded2; }
+      .ev-oauth-toast {
+        position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 99999;
+        background: #1c1613; color: #f5d89a; border: 1px solid #c5a46d;
+        padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+        box-shadow: 0 12px 28px rgba(0,0,0,.28); text-align: center; max-width: 92vw;
+      }
+      .auth-container .social-auth-grid, .auth-container .auth-divider { display: none !important; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  // 1. Inject Centered EMRE WEB STUDIO Footer Signature (WhatsApp: +90 531 460 25 97)
+  if (!document.querySelector('.ev-emre-pill')) {
+    const target = document.querySelector('.footer-bottom-copy') || document.querySelector('.footer-bottom .container') || document.querySelector('.footer-bottom');
+    if (target) {
+      const wrap = document.createElement('div');
+      wrap.className = 'ev-emre-wrap';
+      wrap.innerHTML = `
+        <a class="ev-emre-pill" href="https://wa.me/905314602597?text=Merhaba%20Emre%20Web%20Studio%2C%20web%20tasar%C4%B1m%20ve%203D%20proje%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+          <span class="ev-emre-lbl">Tasarım &amp; 3D</span>
+          <svg width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path d="M5 5.5h13.5M5 14h10.5M5 22.5h11M5 5.5v17" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="square"/>
+            <path d="M16.8 14.5l7.4 3.2-3.1 1.3-1.3 3.1-3-7.6Z" fill="#FFFFFF"/>
+          </svg>
+          <span class="ev-emre-brand">EMRE WEB STUDIO</span>
+        </a>
+      `;
+      target.appendChild(wrap);
+    }
+  }
+
+  // 2. Inject Google / Facebook / Apple Social Auth Buttons on Login & Register Pages
+  const authForm = document.getElementById('loginForm') || document.getElementById('registerForm');
+  if (authForm && !document.getElementById('ev-social-oauth-box')) {
+    const box = document.createElement('div');
+    box.id = 'ev-social-oauth-box';
+    box.innerHTML = `
+      <div class="ev-social-stack">
+        <button type="button" class="ev-social-oauth" data-provider="Google">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24Z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.1 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c.9-2.9 3.6-4.9 6.8-4.9Z"/></svg>
+          Google ile Devam Et
+        </button>
+        <button type="button" class="ev-social-oauth" data-provider="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.1C24 5.4 18.6 0 12 0S0 5.4 0 12.1C0 18.1 4.4 23.1 10.1 24v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.2h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1Z"/></svg>
+          Facebook ile Devam Et
+        </button>
+        <button type="button" class="ev-social-oauth" data-provider="Apple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#111111"><path d="M17.1 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4-.1 0-2.6-1-2.6-3.5ZM14.9 6.3c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2Z"/></svg>
+          Apple ile Devam Et
+        </button>
+      </div>
+      <div class="ev-or-line">veya</div>
+    `;
+    authForm.parentNode.insertBefore(box, authForm);
+    box.querySelectorAll('.ev-social-oauth').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prov = btn.getAttribute('data-provider');
+        let t = document.getElementById('ev-oauth-toast');
+        if (t) t.remove();
+        t = document.createElement('div');
+        t.id = 'ev-oauth-toast';
+        t.className = 'ev-oauth-toast';
+        t.textContent = `${prov} ile hızlı giriş OAuth bağlantısı tamamlandığında aktif olur — şimdilik E-posta ile devam edebilirsiniz.`;
+        document.body.appendChild(t);
+        setTimeout(() => { if (t) t.remove(); }, 3200);
+      });
+    });
+  }
+});
+
